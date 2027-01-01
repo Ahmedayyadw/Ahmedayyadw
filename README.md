@@ -2,13 +2,24 @@
 
 Mechatronics engineer and Automotive Mechatronics M.Sc. student (thesis track) at Istanbul Okan University, based in Istanbul.
 
-My thesis builds a **digital twin of a Doosan DX300 hydraulic excavator** for AI-based fault detection and energy management.
+My thesis is building a **digital twin of a Doosan DX300 hydraulic excavator** for AI-based fault detection and energy management.
+
+- **Done, in simulation:** boom control benchmark, and hydraulic work and pump flow over a digging cycle in three soils
+- **Next:** fault detection and energy management
+
+## 📊 Can a learned controller beat a tuned PID?
+
+On the excavator boom, none of the six methods I tried beat it on both accuracy and energy.
+
+![Mean boom-tip error against mechanical work per move for two PID settings and six learning methods](assets/boom_benchmark.png)
+
+![The simulated boom following four target angles under a PID controller](assets/boom_pid.gif)
 
 ## 🔧 Current work
 
 | Project | What it is |
 |---|---|
-| [**dx300-sim**](https://github.com/Ahmedayyadw/dx300-sim) | Learned control of the DX300 boom: SAC, TD3, PPO, BC, CQL and IQL benchmarked against a payload-aware PID on energy and accuracy, with a Simscape-validated plant. No learner beats the tuned PID on both. |
+| [**dx300-sim**](https://github.com/Ahmedayyadw/dx300-sim) | Simulation of the DX300 front attachment: digging cycle, soil forces, hydraulic work and pump flow, plus the boom control benchmark above. Not yet validated on a real machine. |
 | [**dx300-rl-benchmark-paper**](https://github.com/Ahmedayyadw/dx300-rl-benchmark-paper) | LaTeX sources for *Is Reinforcement Learning Worth It?*, a benchmark-driven design study built on dx300-sim. Target: ICEEE 2027. |
 | **thesis-toolkit** *(private)* | Hydraulic fault-detection baselines on the UCI condition-monitoring dataset (RandomForest, grouped CV, tsfresh) and a hardware-free J1939 bus simulation. |
 
@@ -22,9 +33,6 @@ My thesis builds a **digital twin of a Doosan DX300 hydraulic excavator** for AI
 ![Arduino](https://img.shields.io/badge/Arduino-00878F?logo=arduino&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black)
 
-- **Control & RL:** SAC (stable-baselines3), PID with feed-forward and gain scheduling
-- **Modelling:** MATLAB/Simulink, Simscape Multibody + Fluids, hydraulic energy models
-- **Machine learning:** fault detection, feature engineering (tsfresh), time-series
 - **Embedded & vehicle networks:** Arduino/C++, sensor integration, motor control, CAN / J1939
 - **EV systems:** LiFePO4 batteries, BMS concepts, xEV powertrain architectures
 
